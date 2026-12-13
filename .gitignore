@@ -6,6 +6,7 @@ recrut/node_modules/
 recrut/src/assets/create_icons.py
 warsh/
 .env.example
+extensions.py
 app.py
 build-release.bat
 docker-compose.yml
