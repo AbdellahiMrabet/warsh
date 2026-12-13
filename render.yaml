@@ -1,0 +1,23 @@
+# Render Blueprint for the Orientation API (Flask + Supabase PostgreSQL).
+# The frontend is not hosted here: run it on your own computer (frontend/README.md).
+services:
+  - type: web
+    name: orientation-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    # region: frankfurt          # use the same region as your Supabase project
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py   # main.py runs the gevent server on $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.8              # if the build fails on psycopg2/gevent, try 3.13.5
+      - key: DATABASE_URL          # Supabase Session pooler string, set in the Render dashboard
+        sync: false
+      - key: JWT_SECRET_KEY        # signs the login tokens; generated once by Render
+        generateValue: true
+      - key: HOST                  # listen on all interfaces so Render can reach the app
+        value: 0.0.0.0
+      - key: ALLOW_SIGNUP          # "false" closes registration once the admin account exists
+        value: "true"

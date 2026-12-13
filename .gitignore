@@ -1,0 +1,22 @@
+instructions.txt
+backend/.env
+backend/__pycache__/
+backend/routes/__pycache__/
+recrut/node_modules/
+recrut/src/assets/create_icons.py
+warsh/
+.env.example
+app.py
+build-release.bat
+docker-compose.yml
+electron.py
+schemas.py
+
+# Expo
+recrut/.expo/
+recrut/.vscode/
+recrut/.claude/
+# generated native folders
+recrut/android
+recrut/.env
+clean_build.bat
